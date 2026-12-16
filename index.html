@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Roda Kinerja Pusbin JFPM 2026</title>
+<style>
+:root{color-scheme:light;--bg:#e9eff0;--card:#fff;--ink:#11262b;--ink2:#51666b;--line:#d3dee0;--hi:#6a4ce2;--rest:#9fb0b4;
+--S:#257de0;--C:#f47230;--I:#00b894;--L:#f2a600;--Sx:#d8e7fa;--Cx:#fde2d4;--Ix:#cdf1e9;--Lx:#fcebc6;
+--disp:Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1360px;margin:auto;padding:24px 28px 40px}
+h1,h2,h3,p{margin:0}h1,h2,h3,.num{font-family:var(--disp);font-weight:600}
+h2{font-size:24px;line-height:1.2;text-wrap:balance}h3{font-size:18px;line-height:1.25}
+.sub{color:var(--ink2);font-size:14px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus{outline:none}:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:20px 48px;align-items:center}
+.wheel svg{display:block;width:100%;max-width:660px;margin:auto;overflow:visible}
+svg text{font-family:"Segoe UI",system-ui,sans-serif;font-size:13px;fill:var(--ink2)}
+.petal{cursor:pointer}.petal .code{fill:var(--ink);font-weight:600}
+.petal .edge{fill:none;stroke:none}.petal.on .edge,.petal:focus-visible .edge{stroke:var(--ink);stroke-width:2.5}
+.petal:focus-visible{outline:none}
+.top{font-size:15px;color:var(--ink2)}
+.say{font-size:clamp(26px,3vw,40px);line-height:1.14;margin:10px 0 18px;text-wrap:balance}
+.keys{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--ink2)}
+.keys i,.k i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.card{background:var(--card);border-radius:14px;padding:20px 22px;min-width:0}
+.det{margin-top:20px}
+.det dl{display:grid;grid-template-columns:repeat(4,auto);gap:4px 18px;margin:14px 0 8px;justify-content:space-between}
+.det dt{color:var(--ink2);font-size:13px;grid-row:1}.det dd{margin:0;font:600 23px/1.2 var(--disp);grid-row:2}
+.time{display:flex;align-items:center;gap:14px;margin:6px 0 34px}
+#play{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+#play svg{width:18px;height:18px;fill:#fff}
+.steps{flex:1;display:grid;grid-template-columns:repeat(8,1fr);position:relative}
+.steps:before{content:"";position:absolute;left:6.25%;right:6.25%;top:9px;height:2px;background:#b9c8cb}
+.steps button{position:relative;text-align:center;color:var(--ink2);font-size:14px;line-height:1.3}
+.steps button:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid #8da0a4;margin:3px auto 6px}
+.steps b{display:block;font:600 16px var(--disp);color:var(--ink)}
+.steps [aria-pressed=true]{color:var(--ink);font-weight:600}.steps [aria-pressed=true]:before{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 4px #c4d2d4}
+.scroll{overflow-x:auto;margin-top:14px}
+table{border-collapse:separate;border-spacing:2px;width:100%;font-size:14px}
+th{font-weight:400;text-align:left;color:var(--ink2);padding:2px 6px}
+thead th:not(:first-child){text-align:center}
+thead th.cur{color:var(--ink);font-weight:700}
+tbody th{color:var(--ink);white-space:normal;min-width:260px}
+tbody th button{text-align:left;line-height:1.3}tbody th button:hover{text-decoration:underline}
+tbody th i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+tr.on th button{font-weight:700}
+td{text-align:center;font-variant-numeric:tabular-nums;padding:6px 4px;border-radius:4px;min-width:62px}
+td.cur{box-shadow:inset 0 0 0 2px var(--ink)}
+tr.tot th,tr.tot td{font-weight:700}
+section{margin-top:20px}
+.two{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.two svg,.three svg,.det svg{display:block;width:100%;height:auto;overflow:visible;margin-top:10px}
+.waf{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:270px;margin:16px auto 12px}
+.waf svg{margin:0}
+.k{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--ink2);margin-top:8px}
+details{margin-top:24px}summary{cursor:pointer;font-weight:600}
+details li{margin:7px 0;max-width:100ch;color:var(--ink2)}details b{color:var(--ink)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:8px 11px;font-size:14px;line-height:1.4;max-width:280px;white-space:pre-line;opacity:0;z-index:9}
+@media(max-width:980px){.hero,.two,.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.wrap{padding:16px 14px 30px}.steps button{font-size:12px}.steps b{font-size:12px}.time{gap:8px}.det dl{grid-template-columns:1fr 1fr}.det dt,.det dd{grid-row:auto}.det dl div{display:block}svg .code{font-size:17px}tbody th{min-width:180px}}
+@media(min-width:601px){.det dl div{display:contents}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="hero">
+ <div class="wheel" id="wheel"></div>
+ <div>
+  <h1 class="top">Nilai Kinerja Organisasi Pusbin JFPM 2026</h1>
+  <p class="say num" id="say"></p>
+  <div class="keys" id="keys"></div>
+  <p class="sub" style="margin-top:8px">Lebar kelopak adalah bobot IKU dalam NKO. Panjangnya adalah nilai, dari 80 di pusat sampai 120 di tepi. Bagian pucat adalah ruang yang belum tercapai.</p>
+  <div class="card det" id="det" aria-live="polite"></div>
+ </div>
+</div>
+<div class="time"><button id="play" aria-label="Putar perjalanan bulan"></button><div class="steps" id="steps" role="group" aria-label="Periode sampai dengan"></div></div>
+
+<section class="card"><h2>Perjalanan 16 IKU, bulan demi bulan</h2><p class="sub">Makin gelap, makin dekat ke 120. Tanda ▼ berarti di bawah 100. Klik nama IKU untuk menyorotnya di roda.</p><div class="scroll"><table id="heat"></table></div></section>
+
+<section class="two">
+ <div class="card"><h2 id="bh"></h2><p class="sub">Tiap lingkaran satu tes. Makin besar, makin banyak pendaftarnya.</p><div id="bub"></div><div class="k"><span><i style="background:var(--hi)"></i>Profiling TBI</span><span><i style="background:var(--rest)"></i>Tes lain</span></div></div>
+ <div class="card"><h2 id="wh"></h2><p class="sub" id="ws"></p><div class="waf" id="waf" role="img"></div></div>
+</section>
+<section class="three">
+ <div class="card"><h3>Penyerapan anggaran</h3><p class="sub">Nilai komponen IKPA, maksimum 100</p><div id="ik"></div></div>
+ <div class="card"><h3>Kualitas perangkat tes</h3><p class="sub" id="ps"></p><div id="prt"></div></div>
+ <div class="card"><h3>Kepuasan assessment center</h3><p class="sub" id="as"></p><div id="ac"></div></div>
+</section>
+
+</div><div id="tip"></div>
+<script>
+const D={"months":["Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober"],"P":[{"id":"S","n":"Stakeholder","w":0.3},{"id":"C","n":"Customer","w":0.2},{"id":"I","n":"Internal Business Process","w":0.25},{"id":"L","n":"Learning and Growth","w":0.25}],"iku":[{"kode":"1a-CP","nama":"Indeks kepercayaan stakeholders","p":"S","ssn":"SDM keuangan negara yang agile dan berintegritas","t":100,"vc":"P/M","kp":1,"r":[null,103.89,107.4469,107.4469,111.4442,111.4442,111.4442,111.5998,111.5998],"cap":[null,103.89,107.4469,107.4469,111.4442,111.4442,111.4442,111.5998,111.5998],"nil":[null,103.89,107.4469,107.4469,111.4442,111.4442,111.4442,111.5998,111.5998]},{"kode":"2a-N","nama":"Tingkat efektivitas beasiswa Kementerian Keuangan","p":"C","ssn":"Pengelolaan beasiswa yang efektif dan tepat sasaran","t":0.9025,"vc":"P/M","kp":1,"r":[null,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2],"cap":[null,120,120,120,120,120,120,120,120],"nil":[null,120,120,120,120,120,120,120,120]},{"kode":"3a-CP","nama":"Tingkat efektivitas pengelolaan akreditasi program pembelajaran","p":"C","ssn":"Akreditasi program pembelajaran di bidang keuangan negara yang andal","t":1,"vc":"P/M","kp":1,"r":[null,1.2,1.2,1.2,1.175,1.175,1.175,1.1833,1.1833],"cap":[null,120,120,120,117.5,117.5,117.5,118.33,118.33],"nil":[null,120,120,120,117.5,117.5,117.5,118.33,118.33]},{"kode":"4a-CP","nama":"Tingkat kualitas pengelolaan SDM","p":"C","ssn":"Pembinaan jabatan fungsional yang profesional dan adaptif","t":1,"vc":"P/M","kp":1,"r":[1.175,1.175,1.1875,1.1917,1.1938,1.1938,1.1917,1.1917,1.1929],"cap":[117.5,117.5,118.75,119.17,119.38,119.38,119.17,119.17,119.29],"nil":[117.5,117.5,118.75,119.17,119.38,119.38,119.17,119.17,119.29]},{"kode":"4b-CP","nama":"Tingkat efektivitas pembinaan jabatan fungsional di bidang keuangan negara","p":"C","ssn":"Pembinaan jabatan fungsional yang profesional dan adaptif","t":1,"vc":"P/M","kp":1,"r":[1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2],"cap":[120,120,120,120,120,120,120,120,120],"nil":[120,120,120,120,120,120,120,120,120]},{"kode":"5a-CP","nama":"Indeks pengelolaan tugas belajar","p":"I","ssn":"Pengelolaan tugas belajar yang efektif","t":3,"vc":"P/M","kp":1,"r":[null,4.9233,4.9617,4.9744,4.9808,4.9847,4.9847,4.98,4.98],"cap":[null,120,120,120,120,120,120,120,120],"nil":[null,120,120,120,120,120,120,120,120]},{"kode":"6a-CP","nama":"Tingkat pemenuhan standar kualitas pembelajaran","p":"I","ssn":"Penjaminan kualitas pembelajaran yang kredibel","t":1,"vc":"P/M","kp":1,"r":[null,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2],"cap":[null,120,120,120,120,120,120,120,120],"nil":[null,120,120,120,120,120,120,120,120]},{"kode":"7a-CP","nama":"Indeks pengelolaan layanan assessment center","p":"I","ssn":"Pelaksanaan uji kompetensi yang kredibel","t":100,"vc":"P/M","kp":1,"r":[null,120,120,120,120,120,120,120,120],"cap":[null,120,120,120,120,120,120,120,120],"nil":[null,120,120,120,120,120,120,120,120]},{"kode":"7b-N","nama":"Tingkat kualitas perangkat tes","p":"I","ssn":"Pelaksanaan uji kompetensi yang kredibel","t":75,"vc":"P/L","kp":1.05,"r":[79.64,85.6528,84.6,84.6,84.6851,84.6851,84.0432,84.8035,85.3845],"cap":[106.1867,114.2037,112.8,112.8,112.9135,112.9135,112.0576,113.0713,113.846],"nil":[111.496,119.9139,118.44,118.44,118.5591,118.5591,117.6605,118.7249,119.5383]},{"kode":"7c-N","nama":"Indeks pengelolaan layanan tes","p":"I","ssn":"Pelaksanaan uji kompetensi yang kredibel","t":100,"vc":"P/M","kp":1,"r":[118.75,115.8776,118.29,118.51,119.2012,119.3237,119.4154,119.3973,119.267],"cap":[118.75,115.8776,118.29,118.51,119.2012,119.3237,119.4154,119.3973,119.267],"nil":[118.75,115.8776,118.29,118.51,119.2012,119.3237,119.4154,119.3973,119.267]},{"kode":"8a-CP","nama":"Tingkat optimalisasi proses bisnis manajemen pengetahuan","p":"I","ssn":"Manajemen pengetahuan yang andal","t":1,"vc":"P/M","kp":1,"r":[null,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2],"cap":[null,120,120,120,120,120,120,120,120],"nil":[null,120,120,120,120,120,120,120,120]},{"kode":"9a-CP","nama":"Indeks kualitas sistem pengendalian internal (SPI) terintegrasi","p":"L","ssn":"Organisasi dan SDM yang agile","t":100,"vc":"P/M","kp":1,"r":[null,114,114,114,114.51,114.95,114.95,117.38,117.38],"cap":[null,114,114,114,114.51,114.95,114.95,117.38,117.38],"nil":[null,114,114,114,114.51,114.95,114.95,117.38,117.38]},{"kode":"9b-N","nama":"Tingkat kualitas pengembangan kompetensi SDM Pusbin JFPM","p":"L","ssn":"Organisasi dan SDM yang agile","t":0.85,"vc":"P/M","kp":1,"r":[null,1.1,1.1,1.1,1.0881,1.0762,1.0762,1.0831,1.0831],"cap":[null,120,120,120,120,120,120,120,120],"nil":[null,120,120,120,120,120,120,120,120]},{"kode":"9c-N","nama":"Tingkat implementasi learning organization Pusbin JFPM","p":"L","ssn":"Organisasi dan SDM yang agile","t":1,"vc":"P/M","kp":1,"r":[null,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2],"cap":[null,120,120,120,120,120,120,120,120],"nil":[null,120,120,120,120,120,120,120,120]},{"kode":"10a-CP","nama":"Indeks kualitas pengelolaan keuangan BA 015","p":"L","ssn":"Keuangan yang akuntabel","t":100,"vc":"P/M","kp":0.95,"r":[null,120,97.09,111.24,120,115.01,119.71,120,120],"cap":[null,120,97.09,111.24,120,115.01,119.71,120,120],"nil":[null,114,92.2355,105.678,114,109.2595,113.7245,114,114]},{"kode":"11a-CP","nama":"Indeks efektivitas ekosistem kehumasan","p":"L","ssn":"Informasi yang andal","t":100,"vc":"P/M","kp":1,"r":[105,115,117.5,118.3333,118.75,118.75,118.75,119.2857,119.375],"cap":[105,115,117.5,118.3333,118.75,118.75,118.75,119.2857,119.375],"nil":[105,115,117.5,118.3333,118.75,118.75,118.75,119.2857,119.375]}],"nko":[{"ps":[null,118.75,77.3183,105],"tot":69.3296},{"ps":[103.89,119.5833,119.6547,115.6667],"tot":113.914},{"ps":[107.4469,119.7917,119.7256,109.2452],"tot":113.4351},{"ps":[107.4469,119.8617,119.7436,114.0038],"tot":114.6432},{"ps":[111.4442,119.0633,119.8105,116.9733],"tot":116.4419},{"ps":[111.4442,119.0633,119.8206,115.4421],"tot":116.0616},{"ps":[111.4442,119.0283,119.7507,116.9304],"tot":116.4092},{"ps":[111.5998,119.305,119.8409,117.4708],"tot":116.6689},{"ps":[111.5998,119.325,119.9002,117.5006],"tot":116.6951}],"tes":[{"n":"Psikotes SSMP","b":1,"d":21,"h":21,"k":4.715714285714286},{"n":"Psikotes Calon JF PK APBN","b":1,"d":6,"h":6,"k":4.808571428571429},{"n":"Psikotes Penilaian Potensi Batch 1","b":2,"d":145,"h":139,"k":4.484285714285714},{"n":"Psikotes Penilaian Potensi Batch 2","b":2,"d":146,"h":141,"k":4.564285714285715},{"n":"UPTB 1","b":2,"d":704,"h":692,"k":4.674285714285714},{"n":"Psikotes Seleksi Dosen PKN STAN","b":2,"d":69,"h":68,"k":4.58},{"n":"Psikotes Penilaian Potensi Batch 3","b":3,"d":102,"h":86,"k":4.5842857142857145},{"n":"TPA-TBI MINTS","b":4,"d":634,"h":631,"k":4.777142857142857},{"n":"Psikotes Penilaian Potensi Batch 4","b":4,"d":100,"h":93,"k":4.5442857142857145},{"n":"Profiling TBI Batch 1","b":4,"d":484,"h":368,"k":4.685},{"n":"Profiling TBI Batch 2","b":4,"d":625,"h":525,"k":4.607142857142857},{"n":"Psikotes Penilaian Potensi Batch 5","b":4,"d":35,"h":31,"k":4.814285714285715},{"n":"Profiling TBI Batch 3","b":5,"d":516,"h":328,"k":4.667142857142857},{"n":"Psikotes MINTS","b":5,"d":354,"h":354,"k":4.712857142857142},{"n":"Profing TBI Batch 4","b":5,"d":457,"h":335,"k":4.695714285714287},{"n":"Profing TBI Batch 5","b":5,"d":371,"h":279,"k":4.695714285714287},{"n":"Sertifikasi RKA PKN STAN","b":5,"d":57,"h":57,"k":null},{"n":"Psikotes Penilaian Potensi Batch 6","b":6,"d":41,"h":38,"k":4.727142857142858},{"n":"Profing TBI Batch 6","b":6,"d":464,"h":354,"k":4.7},{"n":"Profing TBI Batch 7","b":6,"d":563,"h":441,"k":4.708571428571429},{"n":"Psikotes Penilaian Potensi Batch 7","b":6,"d":62,"h":42,"k":4.671428571428572},{"n":"Profing TBI Batch 8","b":6,"d":500,"h":390,"k":4.691428571428572},{"n":"Profing TBI Batch 9","b":6,"d":653,"h":501,"k":4.691428571428572},{"n":"TBI Seleksi Atase Keuangan","b":6,"d":30,"h":23,"k":null},{"n":"Profing TBI Batch 10 dan 11","b":6,"d":14,"h":13,"k":4.7},{"n":"ECT PKP XXVIII","b":7,"d":38,"h":25,"k":4.72},{"n":"Psikotes Penilaian Potensi Batch 8-9","b":7,"d":139,"h":108,"k":4.76},{"n":"SPMB PT (TPA/TBI/Psikotes)","b":8,"d":873,"h":841,"k":4.891428571428571},{"n":"ECT PKP XXIX","b":8,"d":38,"h":37,"k":4.685714285714286},{"n":"Psikotes Penilaian Potensi Batch 10","b":8,"d":47,"h":33,"k":4.488571428571428},{"n":"ECT PKA XVII","b":9,"d":35,"h":35,"k":4.71},{"n":"Psikotes Penilaian Potensi Batch 11","b":10,"d":76,"h":72,"k":4.39},{"n":"Psikotes Penilaian Potensi Batch 12","b":10,"d":72,"h":66,"k":4.51},{"n":"ECT PKA XVIII","b":10,"d":36,"h":36,"k":4.77}],"per":[{"n":"UPTB 1","b":2,"v":79.6388888888889},{"n":"TBI Open Access","b":3,"v":91.66666666666666},{"n":"TPA Open Access","b":4,"v":90.83333333333331},{"n":"TPA-MINTS","b":4,"v":80.62666666666667},{"n":"TBI-MINTS","b":4,"v":80.24999999999999},{"n":"Profiling TBI Batch 1 s.d. 10","b":6,"v":84.75},{"n":"USKP I","b":4,"v":79.4},{"n":"SAK I (Feb)","b":2,"v":88.33},{"n":"SAK II (Jun)","b":6,"v":86.67},{"n":"TPA SPMB PT","b":8,"v":76.39},{"n":"TBI SPMB PT","b":8,"v":85.92},{"n":"ECT PKA-PKP TW3","b":9,"v":93.16666666666666},{"n":"USKP II","b":8,"v":86.7},{"n":"USKP III","b":10,"v":83.33},{"n":"TPA SPMB PM","b":10,"v":86.81},{"n":"TBI SPMB PM","b":10,"v":91.67}],"ac":[{"n":"Pengawas I","b":1,"v":5.64},{"n":"Pengawas II","b":1,"v":5.67},{"n":"Dosen Lektor III","b":2,"v":5.55},{"n":"WI Muda Dosen Lektor IV","b":4,"v":5.41},{"n":"WI Muda Dosen Lektor V","b":4,"v":5.32},{"n":"WI Muda Dosen Lektor VI","b":4,"v":5.46},{"n":"Dosen Lektor VII","b":5,"v":5.51},{"n":"Pengawas DJP VIII","b":5,"v":5.78},{"n":"Pelaksana IX","b":5,"v":5.46},{"n":"Pelaksana X","b":6,"v":5.5},{"n":"WI Muda Dosen Lektor XI","b":6,"v":5.36},{"n":"WI Muda Dosen Lektor XII","b":6,"v":5.18},{"n":"Pengawas XIII","b":6,"v":5.81},{"n":"Dosen Lektor XIV","b":7,"v":5.46},{"n":"Pelaksana dan JF Setara XV","b":7,"v":5.46},{"n":"PTP Ahli Muda XVI","b":7,"v":5.41},{"n":"Pelaksana dan JF Setara XVII","b":7,"v":5.44},{"n":"WI Muda dan PTP Muda XVIII","b":7,"v":5.72},{"n":"Pelaksana XIX","b":8,"v":5.08},{"n":"Pengawas DJP XX","b":8,"v":5.47},{"n":"Pengawas DJP XXI","b":8,"v":5.3},{"n":"Pengawas DJP XXII","b":8,"v":5.5},{"n":"Pegawai LPDP XXIII","b":10,"v":5.68}],"ik":[{"b":3,"ikpa":73.91,"serap":94.55},{"b":4,"ikpa":93.55,"serap":72.42},{"b":5,"ikpa":96.69,"serap":83.43},{"b":6,"ikpa":98.45,"serap":92.24},{"b":7,"ikpa":97.25,"serap":86.26},{"b":8,"ikpa":98.52,"serap":94.17},{"b":9,"ikpa":98.52,"serap":94.17},{"b":10,"ikpa":98.48,"serap":92.39}]};
+const $=i=>document.getElementById(i),f=(v,d=2)=>v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const SH=['','Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt'],TW={1:'Triwulan I',4:'Triwulan II',7:'Triwulan III'},nm=i=>TW[i]||D.months[i],MS=[1,2,3,4,5,6,7,8];
+D.iku.forEach(k=>{const p=D.P.find(p=>p.id==k.p),ss=new Set(D.iku.filter(x=>x.p==k.p).map(x=>x.ssn));k.w=p.w/ss.size*k.kp/D.iku.filter(x=>x.ssn==k.ssn).reduce((a,x)=>a+x.kp,0);k.c=k.kode.split('-')[0];k.max=Math.min(120,120*k.kp)});
+const val=(k,v)=>k.t<=1?f(v*100)+'%':f(v),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=7,sel=0,timer=null,raf=0,now=D.iku.map(k=>k.nil[7]),nowT=D.nko[7].tot;
+// roda
+const R0=84,R1=252,rad=v=>R0+(Math.max(80,v)-80)/40*(R1-R0),pt=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)].map(x=>x.toFixed(2)).join(' ');
+function arc(a,b,r){const g=1.5,x=g/R0,y=g/r,big=b-a>Math.PI?1:0;return `M${pt(R0,a+x)}L${pt(r,a+y)}A${r} ${r} 0 ${big} 1 ${pt(r,b-y)}L${pt(R0,b-x)}A${R0} ${R0} 0 ${big} 0 ${pt(R0,a+x)}Z`}
+let A=-D.iku[0].w*Math.PI;D.iku.forEach(k=>{k.a=A;A+=k.w*2*Math.PI;k.b=A});
+$('wheel').innerHTML=`<svg viewBox="-300 -290 600 580" role="group" aria-label="Roda kinerja 16 IKU">`+D.iku.map((k,i)=>{const m=(k.a+k.b)/2,[x,y]=pt(R1+20,m).split(' ');
+ return `<g class="petal" data-k="${i}" tabindex="0" role="button"><path d="${arc(k.a,k.b,R1)}" fill="var(--${k.p}x)"/><path class="fill" fill="var(--${k.p})"/><path class="edge" d="${arc(k.a,k.b,R1)}"/><text class="code" x="${x}" y="${+y+5}" text-anchor="middle">${k.c}</text></g>`}).join('')
+ +`<circle r="${rad(100)}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 5" pointer-events="none"/><g pointer-events="none"><rect x="-37" y="${-rad(100)-11}" width="74" height="21" rx="10" fill="var(--ink)"/><text y="${-rad(100)+4}" text-anchor="middle" style="fill:#fff">Target 100</text></g>
+ <text y="-30" text-anchor="middle" style="font-size:15px">NKO</text><text id="ct" y="13" text-anchor="middle" style="font:600 43px var(--disp);fill:var(--ink)"></text><text id="cm" y="38" text-anchor="middle" style="font-size:14px"></text></svg>`;
+const G=[...document.querySelectorAll('.petal')];
+function paint(){G.forEach((g,i)=>g.querySelector('.fill').setAttribute('d',arc(D.iku[i].a,D.iku[i].b,rad(now[i]))));$('ct').textContent=f(nowT)}
+function go(i){cur=i;const s=now.slice(),sT=nowT,e=D.iku.map(k=>k.nil[i]),eT=D.nko[i].tot,t0=performance.now();cancelAnimationFrame(raf);render();
+ if(still||document.hidden){now=e;nowT=eT;return paint()}
+ const st=t=>{const p=Math.max(0,Math.min(1,(t-t0)/600)),q=1-(1-p)**3;now=s.map((v,j)=>v+(e[j]-v)*q);nowT=sT+(eT-sT)*q;paint();if(p<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)}
+const ico=p=>$('play').innerHTML=p?'<svg viewBox="0 0 18 18"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>':'<svg viewBox="0 0 18 18"><path d="M4 1l13 8-13 8z"/></svg>';
+function stop(){clearInterval(timer);timer=null;ico(0);$('play').setAttribute('aria-label','Putar perjalanan bulan')}
+$('play').onclick=()=>{if(timer)return stop();ico(1);$('play').setAttribute('aria-label','Hentikan');go(cur==8?1:cur+1);timer=setInterval(()=>{if(cur>=8)return stop();go(cur+1)},1400)};
+// kerangka tetap
+$('keys').innerHTML=D.P.map(p=>`<span><i style="background:var(--${p.id})"></i>${p.n} ${p.w*100}%</span>`).join('');
+$('steps').innerHTML=MS.map(i=>`<button data-m="${i}">${SH[i+2]}<b>${f(D.nko[i].tot,1)}</b></button>`).join('');
+const ramp=['#e3eff0','#c3dfe1','#97c8cc','#62a9b0','#2f848d','#145f68'],cell=v=>{const j=v<100?0:v<108?1:v<113?2:v<117?3:v<119.5?4:5;return `background:${ramp[j]};color:${j>3?'#fff':'#11262b'}`};
+$('heat').innerHTML=`<thead><tr><th>Indikator</th>${MS.map(i=>`<th data-c="${i}" scope="col">${SH[i+2]}</th>`).join('')}</tr></thead><tbody><tr class="tot"><th scope="row">NKO</th>${MS.map(i=>`<td data-c="${i}" style="${cell(D.nko[i].tot)}">${f(D.nko[i].tot,1)}</td>`).join('')}</tr>`+D.iku.map((k,j)=>`<tr data-r="${j}"><th scope="row"><button data-k="${j}"><i style="background:var(--${k.p})"></i>${k.c} ${esc(k.nama)}</button></th>${MS.map(i=>`<td data-c="${i}" style="${cell(k.nil[i])}" data-tip="${esc(`${k.kode}, ${D.months[i]}\nRealisasi ${val(k,k.r[i])}\nCapaian ${f(k.cap[i])}\nNilai ${f(k.nil[i])}`)}">${k.nil[i]<100?'▼ ':''}${f(k.nil[i],1)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+function detail(){const k=D.iku[sel],v=k.nil[cur],g=(120-v)*k.w,W=480,H=112,lo=Math.min(98,...MS.map(i=>k.nil[i]-3)),x=i=>14+(i-1)*(W-28)/7,y=q=>22+(120-q)*(H-48)/(120-lo);
+ let s=`<line x1="0" x2="${W}" y1="${y(100)}" y2="${y(100)}" stroke="var(--rest)" stroke-dasharray="3 4"/><polyline fill="none" stroke="var(--${k.p})" stroke-width="2.5" stroke-linejoin="round" points="${MS.map(i=>x(i)+','+y(k.nil[i])).join(' ')}"/>`;
+ MS.forEach(i=>s+=`<circle cx="${x(i)}" cy="${y(k.nil[i])}" r="${i==cur?7:4}" fill="var(--${k.p})" stroke="#fff" stroke-width="2"/><text x="${x(i)}" y="${H-3}" text-anchor="middle" ${i==cur?'style="fill:var(--ink);font-weight:600"':''}>${SH[i+2]}</text><rect x="${x(i)-28}" width="56" height="${H}" fill="transparent" data-tip="${D.months[i]}\nNilai ${f(k.nil[i])}"/>`);
+ $('det').innerHTML=`<h3>${k.kode} ${esc(k.nama)}</h3><dl><div><dt>Nilai</dt><dd>${f(v)}</dd></div><div><dt>Realisasi</dt><dd>${val(k,k.r[cur])}</dd></div><div><dt>Target</dt><dd>${val(k,k.t)}</dd></div><div><dt>Bobot</dt><dd>${f(k.w*100,1)}%</dd></div></dl><p class="sub">${g<.005?'Sudah mencapai nilai maksimum 120.':`Mengurangi NKO ${f(g)} poin dari nilai maksimum.`}${k.max<120?` Nilai tertinggi IKU ini ${f(k.max,0)} karena faktor kualitas target.`:''}</p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tren nilai bulanan ${k.kode}, garis putus adalah target 100">${s}</svg>`;
+ G.forEach((e,i)=>{e.classList.toggle('on',i==sel);e.setAttribute('aria-pressed',i==sel)});document.querySelectorAll('[data-r]').forEach(r=>r.classList.toggle('on',+r.dataset.r==sel))}
+const sm=(a,q)=>a.reduce((s,t)=>s+t[q],0);
+// sebaran titik dalam satu baris, ditumpuk bila berdekatan
+function strip(a,lo,hi,target,tl,ticks,tip,d){const W=360,H=170,r=6.5,b=H-30,x=v=>10+(v-lo)/(hi-lo)*(W-20),P=[];let s=`<line x1="0" x2="${W}" y1="${b}" y2="${b}" stroke="var(--rest)"/>`;
+ ticks.forEach(t=>s+=`<text x="${x(t)}" y="${H-8}" text-anchor="middle">${f(t,d)}</text>`);
+ s+=`<line x1="${x(target)}" x2="${x(target)}" y1="14" y2="${b}" stroke="var(--ink)" stroke-width="1.5"/><text x="${x(target)+6}" y="22" style="fill:var(--ink)">${tl}</text>`;
+ [...a].sort((p,q)=>p.v-q.v).forEach(o=>{let y=b-r-2;const X=x(o.v);while(P.some(p=>Math.hypot(p[0]-X,p[1]-y)<2*r+1))y-=2;P.push([X,y]);s+=`<circle cx="${X}" cy="${y}" r="${r}" fill="#2f848d" data-tip="${esc(tip(o))}"/>`});
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tl}">${s}</svg>`}
+const person=c=>`<svg viewBox="0 0 16 20" fill="${c}"><circle cx="8" cy="4.5" r="4"/><path d="M1 20v-4a7 6 0 0 1 14 0v4z"/></svg>`;
+function render(){const m=cur+2,n=D.nko[cur],gaps=D.iku.map(k=>(120-k.nil[cur])*k.w),top=gaps.indexOf(Math.max(...gaps)),ok=D.iku.filter(k=>k.nil[cur]>=100).length;
+ $('cm').textContent='s.d. '+nm(cur);
+ $('say').textContent=`${ok==16?'Semua 16 IKU hijau.':ok+' dari 16 IKU hijau.'} Jarak ke nilai maksimum tinggal ${f(120-n.tot)} poin, dan ${f(gaps[top])} di antaranya ada di ${D.iku[top].kode}.`;
+ document.querySelectorAll('#steps button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m==cur));
+ document.querySelectorAll('#heat [data-c]').forEach(c=>c.classList.toggle('cur',+c.dataset.c==cur));
+ G.forEach((g,i)=>{const k=D.iku[i],t=`${k.kode} ${k.nama}\nNilai ${f(k.nil[cur])}, bobot ${f(k.w*100,1)}%`;g.dataset.tip=t;g.setAttribute('aria-label',t)});
+ detail();
+ const T=D.tes.filter(t=>t.b<=m).map(t=>({...t,n:t.n.replace('Profing','Profiling')})),q=T.filter(t=>/^Profiling/.test(t.n)),z=T.filter(t=>!/^Profiling/.test(t.n)),pc=a=>sm(a,'h')/sm(a,'d')*100,all=pc(T);
+ $('bh').textContent=q.length?`Profiling TBI paling sering ditinggal peserta: ${f(pc(q),0)}% hadir, tes lain ${f(pc(z),0)}%`:`${f(all,0)}% pendaftar tes hadir`;
+ {const W=800,H=330,l=44,b=30,g=(W-l)/10,y=v=>26+(100-v)*(H-b-40)/45;let s='';[60,80,100].forEach(v=>s+=`<line x1="${l}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end">${v}%</text>`);
+ for(let k=1;k<=10;k++){const a=T.filter(t=>t.b==k);s+=`<text x="${l+(k-.5)*g}" y="${H-5}" text-anchor="middle">${SH[k]}</text>`;a.map((t,i)=>({t,i})).sort((p,q)=>q.t.d-p.t.d).forEach(({t,i})=>{const v=t.h/t.d*100;s+=`<circle cx="${l+(k-1)*g+g*(i+.5)/a.length}" cy="${y(v)}" r="${Math.max(4,Math.sqrt(t.d)*.78)}" fill="${/^Profiling/.test(t.n)?'var(--hi)':'var(--rest)'}" fill-opacity=".82" stroke="#fff" stroke-width="1.5" data-tip="${esc(`${t.n}\n${f(t.h,0)} dari ${f(t.d,0)} hadir (${f(v,1)}%)`)}"/>`})}
+ $('bub').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kehadiran per tes">${s}</svg>`}
+ const c=Math.round(all);$('wh').textContent=`Dari 100 pendaftar, ${c} datang`;$('ws').textContent=`${f(sm(T,'h'),0)} hadir dari ${f(sm(T,'d'),0)} pendaftar, semua tes`;$('waf').setAttribute('aria-label',c+' dari 100 hadir');$('waf').innerHTML=Array.from({length:100},(_,i)=>person(i<c?'#2f848d':'#cfdadc')).join('');
+ {const a=D.ik.filter(k=>k.b<=m),W=360,H=170,x=b=>20+(b-3)*(W-40)/7,y=v=>24+(100-v)*(H-60)/35;let s=`<line x1="0" x2="${W}" y1="${y(100)}" y2="${y(100)}" stroke="var(--line)"/><polyline fill="none" stroke="#2f848d" stroke-width="2.5" points="${a.map(k=>x(k.b)+','+y(k.serap)).join(' ')}"/>`;
+ a.forEach(k=>s+=`<circle cx="${x(k.b)}" cy="${y(k.serap)}" r="5" fill="#2f848d" stroke="#fff" stroke-width="2"/><text x="${x(k.b)}" y="${y(k.serap)+(k.b==4?20:-11)}" text-anchor="middle" style="fill:var(--ink)">${f(k.serap,0)}</text><rect x="${x(k.b)-20}" width="40" height="${H}" fill="transparent" data-tip="${SH[k.b]}\nPenyerapan ${f(k.serap)}\nNilai IKPA ${f(k.ikpa)}${k.b==3?' (belum termasuk Capaian Output)':''}"/>`);
+ for(let b=3;b<=10;b++)s+=`<text x="${x(b)}" y="${H-8}" text-anchor="middle">${SH[b]}</text>`;$('ik').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Penyerapan anggaran bulanan">${s}</svg>`}
+ const pr=D.per.filter(p=>p.b<=m),Q=D.ac.filter(p=>p.b<=m),lw=pr.filter(p=>p.v<75).length;
+ $('ps').textContent=`${pr.length} tes, ${lw?lw+' di bawah':'semuanya di atas'} target`;$('prt').innerHTML=strip(pr,72,96,75,'Target 75%',[75,80,85,90,95],o=>`${o.n}\nKualitas ${f(o.v)}%`,0);
+ $('as').textContent=`${Q.length} batch, rata-rata ${f(sm(Q,'v')/Q.length)}, ${Q.every(p=>p.v>=4.1)?'semuanya di atas':'sebagian di bawah'} target`;$('ac').innerHTML=strip(Q,4,6,4.1,'Target 4,10',[4,4.5,5,5.5,6],o=>`${o.n} (${SH[o.b]})\nKepuasan ${f(o.v)}`,1)}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-m]'),k=e.target.closest('[data-k]');if(m){stop();go(+m.dataset.m)}else if(k){sel=+k.dataset.k;detail();if(k.tagName=='BUTTON')$('wheel').scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}});
+document.addEventListener('keydown',e=>{const k=e.target.closest('.petal');if(k&&(e.key=='Enter'||e.key==' ')){e.preventDefault();sel=+k.dataset.k;detail()}});
+document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]'),p=$('tip');if(!t){p.style.opacity=0;return}p.textContent=t.dataset.tip;p.style.opacity=1;p.style.left=Math.max(4,Math.min(e.clientX+14,innerWidth-p.offsetWidth-8))+'px';p.style.top=Math.max(4,e.clientY+14+p.offsetHeight>innerHeight?e.clientY-p.offsetHeight-10:e.clientY+14)+'px'});
+ico(0);render();paint();
+</script></body></html>
